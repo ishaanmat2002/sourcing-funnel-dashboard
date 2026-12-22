@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sourcing Funnel Dashboard</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <h1>Sourcing Funnel Dashboard</h1>
+  <p>How 4,666 deduped leads from public sources were screened down to a
+     reviewable shortlist. Aggregate counts only; the example leads below
+     are synthetic.</p>
+</header>
+
+<section>
+  <h2>The funnel</h2>
+  <div id="funnel"></div>
+</section>
+
+<section>
+  <h2>Structure gate</h2>
+  <p>A lead needs a person, team, studio or company behind it, plus a live
+     product or user signal. Failing rows stay in the pool, searchable,
+     they just do not advance.</p>
+  <div id="gate"></div>
+</section>
+
+<section>
+  <h2>Scoring playground (synthetic leads)</h2>
+  <p>Novelty / hard-to-find is scored out of 15, traction out of 5, and the
+     two are kept separate so low traction does not bury a novel idea.
+     Move the weights and watch the ranking change.</p>
+  <label>Novelty weight <input id="w-novelty" type="range" min="0" max="2" step="0.1" value="1">
+    <span id="w-novelty-val">1.0</span></label>
+  <label>Traction weight <input id="w-traction" type="range" min="0" max="2" step="0.1" value="0.5">
+    <span id="w-traction-val">0.5</span></label>
+  <label>Category
+    <select id="filter-category">
+      <option value="">All categories</option>
+    </select>
+  </label>
+  <table>
+    <thead>
+      <tr><th>Lead (synthetic)</th><th>Category</th><th>Structure</th>
+          <th>Novelty /15</th><th>Traction /5</th><th>Weighted</th></tr>
+    </thead>
+    <tbody id="rows"></tbody>
+  </table>
+</section>
+
+<footer>
+  <p>Scoring logic: <code>funnel.py</code>. Scrapers:
+     <a href="https://github.com/ishaanmat2002/sourcing-scrapers">sourcing-scrapers</a>.</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
